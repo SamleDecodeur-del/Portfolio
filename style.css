@@ -1,0 +1,488 @@
+/* ==========================================================================
+   1. POLICES 
+   ========================================================================== */
+
+@font-face {
+  font-family: "brown-sugar";
+  src: url("brown-sugar.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "CALIFORNIA PERSONAL USE";
+  src: url("CALIFORNIA PERSONAL USE.ttf") format("truetype");
+  font-weight: bold;
+  font-style: normal; /* Corrigé : 'normal' au lieu de 'bold' pour le style */
+}
+
+@font-face {
+  font-family: "Averia Serif Libre";
+  src: url("AveriaSerif-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* ==========================================================================
+   2. VARIABLES ET CONFIGURATION GÉNÉRALE
+   ========================================================================== */
+
+:root {
+  --vert: #2f4f3e;
+  --beige: #f5f5dc;
+  --blanc: #ffffff;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--beige);
+  color: var(--vert);
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   3. TYPOGRAPHIE 
+   ========================================================================== */
+
+h1 {
+  font-family: "brown-sugar", serif;
+  font-weight: normal;
+  margin: 0;
+}
+
+h2 {
+  font-family: "CALIFORNIA PERSONAL USE", serif;
+  font-weight: normal;
+  font-size: 3rem;
+  margin-top: 0;
+  margin-bottom: 50px;
+}
+
+h3 {
+  font-family: "Georgia", serif;
+  font-weight: normal;
+  font-size: 2rem;
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+p {
+  font-family: "Averia Serif Libre", serif;
+  font-size: 18px;
+  color: var(--vert);
+  letter-spacing: 2px;
+}
+
+/* Ligne séparatrice stylisée */
+hr {
+  font-family: "Averia Serif Libre", serif;
+  font-weight: normal;
+  font-size: 2rem;
+  margin-top: 0;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   4. BARRE SUPÉRIEURE
+   ========================================================================== */
+
+.top-bar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 60px;
+  background: var(--blanc);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 5%;
+  z-index: 1000;
+  border-bottom: 1px solid var(--vert);
+  box-sizing: border-box;
+}
+
+.top-bar .brand {
+  font-family: "Averia Serif Libre", serif;
+  font-size: 1rem;
+  font-weight: normal;
+  color: var(--vert);
+}
+
+/* Bouton Partager */
+.top-bar #shareBtn {
+  font-family: "Averia Serif Libre", serif;
+  background-color: var(--vert);
+  color: var(--beige);
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: opacity 0.3s;
+}
+
+.top-bar #shareBtn:hover {
+  opacity: 0.8;
+}
+
+/* ==========================================================================
+   5. ACCUEIL et MOSAÏQUE
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  background-color: rgba(168, 168, 168, 0.562);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Conteneur de la mosaïque tournante */
+.hero-bg-mosaic {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 180%;
+  transform: translate(-50%, -50%) rotate(-15deg);
+  opacity: 0.2;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  pointer-events: none;
+}
+
+/* Animation de défilement des images */
+.mosaic-track {
+  display: flex;
+  gap: 40px;
+  width: max-content;
+  animation: scrollM 70s linear infinite;
+}
+
+/* Alternance des directions de défilement */
+.row-2,
+.row-4,
+.row-6 {
+  animation-direction: reverse;
+  animation-duration: 70s;
+}
+
+.mosaic-track img {
+  width: 250px;
+  height: 180px;
+  object-fit: contain;
+  background: #fff;
+  padding: 5px;
+  filter: grayscale(1) contrast(1.2);
+}
+
+@keyframes scrollM {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Texte central et flèche de rebond */
+.hero-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  color: var(--vert);
+}
+
+.hero h1 {
+  font-size: 5.5rem;
+}
+
+.scroll-arrow {
+  position: absolute;
+  bottom: 30px;
+  color: #fff;
+  font-size: 2rem;
+  cursor: pointer;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* ==========================================================================
+   6. NAVIGATION COLLANTE (STICKY NAV)
+   ========================================================================== */
+
+.sticky-nav {
+  position: -webkit-sticky !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 9999 !important;
+  background-color: rgb(54, 104, 41) !important;
+  padding: 15px;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
+.sticky-nav a {
+  color: var(--beige);
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   7. SECTIONS GÉNÉRIQUES ET BANDEAU ÉCOLES
+   ========================================================================== */
+
+.simple-section {
+  padding: 100px 20%;
+  background-color: var(--beige);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Style pour la transition vers les compétences */
+#skills {
+  border-top: 1px solid rgba(47, 79, 62, 0.2);
+  padding-top: 80px;
+  margin-top: 40px;
+}
+
+/* BANDEAU ÉCOLES */
+.schools-banner {
+  position: relative;
+  width: 100%;
+  min-height: 350px;
+  background-image: url("../assets/images/Paris.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 0;
+  margin: 60px 0;
+}
+
+.banner-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(47, 79, 62, 0.8);
+  z-index: 1;
+}
+
+.schools-container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 20px;
+  width: 90%;
+  max-width: 1200px;
+  justify-content: center;
+}
+
+/* Cartes des diplômes */
+.school-card {
+  flex: 1;
+  background-color: rgba(245, 245, 220, 0.1);
+  border: 1px solid rgba(245, 245, 220, 0.2);
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+  color: var(--beige);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.school-card h3 {
+  font-family: "CALIFORNIA PERSONAL USE", serif;
+  font-size: 1.1rem;
+  margin: 10px 0;
+  line-height: 1.2;
+}
+
+.school-card p {
+  font-family: "Averia Serif Libre", serif;
+  font-size: 0.9rem;
+  opacity: 0.9;
+  letter-spacing: 0.5px;
+}
+
+.logo-card-ecole {
+  height: 50px;
+  width: auto;
+  margin-bottom: 10px;
+  border-radius: 4px;
+  background: white;
+  padding: 5px;
+}
+
+.school-card:hover {
+  background-color: var(--beige);
+  transform: translateY(-5px);
+}
+
+.school-card:hover h3,
+.school-card:hover p {
+  color: var(--vert);
+}
+
+/* ==========================================================================
+   8. COMPÉTENCES 
+   ========================================================================== */
+
+.skill-item {
+  margin-bottom: 30px;
+}
+
+.progress-bg {
+  background: #ddd;
+  height: 10px;
+  border-radius: 5px;
+  margin-top: 10px;
+}
+
+.progress-bar {
+  background: var(--vert);
+  height: 100%;
+  width: 0;
+  transition: 1.5s ease-out;
+  border-radius: 5px;
+}
+
+/* ==========================================================================
+   9. SCROLLYTELLING (LES CARTES)
+   ========================================================================== */
+
+.scrolly-section {
+  display: flex;
+  background-color: var(--beige);
+  position: relative;
+}
+
+/* Zone visuelle fixe (à gauche) */
+.scrolly-visual {
+  flex: 1.5;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ebeae6;
+}
+
+/* Cadre de l'image de carte */
+.map-frame {
+  width: 90%;
+  height: 85vh;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  transition: opacity 0.4s;
+  filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.3));
+}
+
+/* Zone textuelle défilante (à droite) */
+.scrolly-text {
+  flex: 1;
+}
+
+.step {
+  height: 100vh;
+  padding: 0 10%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.step hr {
+  border: 0;
+  height: 1px;
+  background: var(--vert);
+  margin: 20px 0;
+  width: 30%;
+}
+
+/* Logos des écoles dans les descriptions de projets */
+.container-logo-ecole {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+  padding-bottom: 20px;
+}
+
+.logo-ecole {
+  height: 1.2em !important;
+  width: 1.2em !important;
+  border-radius: 4px !important;
+  object-fit: cover !important;
+  display: inline-block !important;
+  vertical-align: middle !important;
+}
+
+/* ==========================================================================
+   10. FOOTER (CONTACT)
+   ========================================================================== */
+
+.footer-simple {
+  padding: 80px 0;
+  text-align: center;
+  background: var(--vert);
+  color: var(--beige);
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--beige);
+  font-weight: bold;
+}
+
+.logo-contact {
+  height: 24px;
+  width: auto;
+  vertical-align: middle;
+}
+
+/* ==========================================================================
+   11. MEDIA QUERIES (RESPONSIVE)
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .schools-container {
+    flex-direction: column;
+    align-items: center;
+  }
+  .school-card {
+    width: 100%;
+    max-width: 400px;
+  }
+}
